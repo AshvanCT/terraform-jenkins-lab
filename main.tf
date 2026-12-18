@@ -8,16 +8,11 @@ terraform {
 }
 
 variable "content" {
-  type    = string
-  default = "Hello from Jenkins Terraform"
-}
-
-locals {
-  filename = "jenkins-output.txt"
+  type = string
 }
 
 resource "local_file" "demo" {
-  filename = local.filename
+  filename = "jenkins-output.txt"
   content  = var.content
 }
 
