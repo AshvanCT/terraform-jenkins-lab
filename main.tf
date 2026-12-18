@@ -8,7 +8,8 @@ terraform {
 }
 
 variable "content" {
-  type = string
+  type    = string
+  default = "Hello from Jenkins Terraform"
 }
 
 locals {
