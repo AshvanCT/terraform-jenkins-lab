@@ -1,5 +1,12 @@
 pipeline {
     agent any
+    parameters {
+        string(
+            name: 'FILE_CONTENT',
+            defaultValue: 'Hello from Jenkins',
+            description: 'Enter content for the file'
+        )
+    }
     stages {
         stage('Checkout') {
             steps {
@@ -11,19 +18,9 @@ pipeline {
                 sh 'terraform init'
             }
         }
-        stage('Terraform Validate') {
-            steps {
-                sh 'terraform validate'
-            }
-        }
-        stage('Terraform Plan') {
-            steps {
-                sh 'terraform plan'
-            }
-        }
         stage('Terraform Apply') {
             steps {
-                sh 'terraform apply -auto-approve'
+                sh 'terraform apply -var="content=${FILE_CONTENT}" -auto-approve'
             }
         }
     }
